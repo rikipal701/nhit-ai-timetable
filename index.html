@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>NHIT College timetable | The New Horizons Institute of Technology</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="College home">
+        <img class="brand-logo" src="assets/nhit-logo.png" alt="">
+        <span class="brand-copy"><strong>The New Horizons Institute of Technology</strong><small>DIPLOMA COLLEGE</small></span>
+      </a>
+      <div class="side-label">CAMPUS</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-section="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a>
+        <a class="nav-link" href="#overview" data-section="CST Department"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13M2.5 20h19M8 10h1m6 0h1m-8 4h1m6 0h1"/></svg><span>CST Department</span></a>
+        <a class="nav-link" href="#overview" data-section="Mechanical Department"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span>Mechanical Department</span></a>
+        <a class="nav-link" href="#allTeachers" data-section="All Teachers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.2-3.1 2.4-5 6-5s5.8 1.9 6 5m2-13a3.5 3.5 0 0 1 0 6.5M17 15c2.2.6 3.5 2.2 3.8 4.5"/></svg><span>All Teachers</span></a>
+        <a class="nav-link" href="#teacherList" data-section="Teacher Management"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Teacher Management</span></a>
+        <a class="nav-link" href="#subjectCards" data-section="Subjects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5L12 14 3.5 9Z"/><path d="M6.5 11v5c3.4 2.8 7.6 2.8 11 0v-5"/></svg><span>Subjects</span></a>
+        <a class="nav-link" href="#timetable" data-section="Class Timetable"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3m9-3v3M3.5 9.5h17M8 13h2m4 0h2"/></svg><span>Class Timetable</span></a>
+        <a class="nav-link" href="#teacherTimetable" data-section="Teacher Timetable"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.3-3.4 2.7-5.5 7-5.5s6.7 2.1 7 5.5M12 3v2m0 6v2"/></svg><span>Teacher Timetable</span></a>
+        <a class="nav-link" href="#reports" data-section="Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h17M8 16v-4m5 4V8m5 8v-7"/></svg><span>Reports</span></a>
+        <a class="nav-link" href="#settings" data-section="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1 1.7-1.7 2.9-2 .1-.5 1.2h-3.3l-.5-1.7-2-.7-1.4 1-2.9-1.7.2-2-1.3-1.5-1.9-.3v-3.3l1.8-.6.7-1.9-1-1.6 1.7-2.9 2 .2 1.5-1.3.3-1.9h3.3l.6 1.8 1.9.7 1.6-1 2.9 1.7-.2 2 1.3 1.5 1.9.3v3.3l-1.8.6-.6 1.3Z"/></svg><span>Settings</span></a>
+      </nav>
+      <div class="side-label side-label-spaced">PREFERENCES</div>
+      <nav class="navigation" aria-label="Preferences">
+        <a class="nav-link" href="#settings" id="settingsLink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1 1.7-1.7 2.9-2 .1-.5 1.2h-3.3l-.5-1.7-2-.7-1.4 1-2.9-1.7.2-2-1.3-1.5-1.9-.3v-3.3l1.8-.6.7-1.9-1-1.6 1.7-2.9 2 .2 1.5-1.3.3-1.9h3.3l.6 1.8 1.9.7 1.6-1 2.9 1.7-.2 2 1.3 1.5 1.9.3v3.3l-1.8.6-.6 1.3Z"/></svg><span>Customize College</span></a>
+        <a class="nav-link" href="#help" id="helpLink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-1 1.1-2.1 1.4-2.1 3m0 3h.01"/></svg><span>Help &amp; support</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="term-card"><span class="term-symbol">✳</span><div><strong id="academicYear">CST · 3rd Year</strong><small>5th Semester · July 2026</small></div><i class="live-dot"></i></div>
+        <button class="user-card" id="accountButton" type="button"><span class="user-avatar">AD</span><span><strong>Admin Desk</strong><small>School administrator</small></span><span class="user-menu">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <img class="mobile-logo" src="assets/nhit-logo.png" alt="">
+        <div class="breadcrumb"><span>Academics</span><span class="crumb-slash">/</span><strong id="breadcrumbTitle">Timetable</strong></div>
+        <div class="global-search-wrap"><input id="globalSearchInput" type="search" placeholder="Search teachers, subjects, classes" aria-label="Global search"><div id="globalSearchResults" class="global-search-results" hidden></div></div>
+        <div class="top-actions">
+          <span id="backendStatus" class="backend-status" role="status">Local storage</span>
+          <button class="top-icon" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><span aria-hidden="true">◐</span></button>
+          <span class="semester-tag"><i></i> Diploma programs <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></span>
+          <span class="top-divider"></span>
+          <button class="top-icon" id="notificationButton" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><i></i></button>
+          <button class="top-avatar" id="topAccount" type="button" aria-label="Admin account">AD</button>
+        </div>
+      </header>
+
+      <div class="page-content" id="overview">
+        <section class="page-intro">
+          <div><div class="overline"><i></i> ACADEMIC PLANNER <span>·</span><time id="todayDate"></time></div><h1>CST 3rd Year timetable<span>.</span></h1><p>Computer Science and Technology · 5th Semester · July 2026 · Monday to Friday</p></div>
+          <div class="intro-buttons"><button class="button button-outline" id="customizeButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg> Customize</button><button class="button button-primary" id="addLessonButton" type="button"><b>+</b> Add to timetable</button></div>
+        </section>
+
+        <section class="hero-banner">
+          <div class="banner-art" aria-hidden="true"><i></i><i></i><i>✳</i><b>✦</b></div>
+          <div class="hero-copy"><div class="hero-eyebrow"><i></i> DIPLOMA COLLEGE <span>·</span> DURGAPUR CAMPUS</div><h2 id="collegeHeading">The New Horizons Institute of Technology (NHIT)</h2><p id="departmentSummary">Computer Science and Technology · Diploma · 3rd Year · 5th Semester · July 2026</p></div>
+          <div class="hero-stamp"><img class="hero-logo" src="assets/nhit-logo.png" alt="New Horizon college logo"><div><strong>LEARN · BUILD · LEAD</strong><small>DIPLOMA PROGRAMS</small></div></div>
+        </section>
+
+        <section class="location-strip">
+          <span class="location-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+          <div class="location-copy"><strong>PHASE-II, CITY CENTRE · DURGAPUR</strong><span>South G.T. Road, near Gandhi More, Paschim Bardhaman, West Bengal 713208, India</span></div>
+          <div class="location-links"><a href="https://nhit.in/" target="_blank" rel="noopener noreferrer">College website <span>↗</span></a><a href="https://www.google.com/search?kgmid=%2Fg%2F1hc1z5bps" target="_blank" rel="noopener noreferrer">Google profile <span>↗</span></a><a href="https://www.mappls.com/3ku85q" target="_blank" rel="noopener noreferrer">Directions <span>↗</span></a></div>
+        </section>
+
+        <section class="stats-grid dashboard-stats" aria-label="College management overview">
+          <article class="stat-card"><span class="stat-icon stat-violet">👥</span><div><small>TOTAL TEACHERS</small><strong id="totalTeachers">14 <em>verified</em></strong></div></article>
+          <article class="stat-card"><span class="stat-icon stat-blue">⌂</span><div><small>DEPARTMENTS</small><strong id="totalDepartments">2 <em>departments</em></strong></div></article>
+          <article class="stat-card"><span class="stat-icon stat-green">C</span><div><small>CST TEACHERS</small><strong id="cstTeacherCount">6 <em>teachers</em></strong></div></article>
+          <article class="stat-card"><span class="stat-icon stat-amber">M</span><div><small>MECHANICAL TEACHERS</small><strong id="mechanicalTeacherCount">8 <em>teachers</em></strong></div></article>
+          <article class="stat-card"><span class="stat-icon stat-blue">▤</span><div><small>TOTAL SUBJECTS</small><strong id="totalSubjects">22 <em>subjects</em></strong></div></article>
+          <article class="stat-card"><span class="stat-icon stat-green">◷</span><div><small>CLASSES TODAY</small><strong id="todayClasses">0 <em>sessions</em></strong></div></article>
+          <article class="stat-card"><span class="stat-icon stat-amber">↗</span><div><small>UPCOMING CLASSES</small><strong id="upcomingClasses">0 <em>sessions</em></strong></div></article>
+          <article class="stat-card"><span class="stat-icon stat-violet">✳</span><div><small>RECENT UPDATES</small><strong id="recentUpdatesCount">0 <em>changes</em></strong></div></article>
+        </section>
+        <section class="management-grid dashboard-detail-grid" aria-label="Department statistics and activity">
+          <article class="management-panel"><div class="panel-heading compact-heading"><div><div class="panel-kicker">DEPARTMENT OVERVIEW</div><h2>Teacher statistics</h2></div></div><div id="departmentStats" class="department-stats"></div></article>
+          <article class="management-panel"><div class="panel-heading compact-heading"><div><div class="panel-kicker">TODAY &amp; UPCOMING</div><h2>Class activity</h2></div></div><div id="upcomingClassList" class="activity-list"></div></article>
+          <article class="management-panel"><div class="panel-heading compact-heading"><div><div class="panel-kicker">RECENT UPDATES</div><h2>Latest changes</h2></div></div><div id="recentUpdatesList" class="activity-list"></div></article>
+        </section>
+
+        <section class="timetable-panel" id="timetable">
+          <div class="panel-heading"><div><div class="panel-kicker">WEEKLY OVERVIEW</div><h2>Your class schedule</h2><p>Pick a department and class to see the weekly routine.</p></div>
+            <div class="filters">
+              <label class="filter-select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V7l8-4 8 4v13M2.5 20h19M8 10h1m6 0h1m-8 4h1m6 0h1"/></svg><span class="sr-only">Department</span><select id="departmentSelect" aria-label="Department"></select><svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></label>
+              <label class="filter-select class-filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5L12 14 3.5 9Z"/><path d="M6.5 11v5c3.4 2.8 7.6 2.8 11 0v-5"/></svg><span class="sr-only">Class and section</span><select id="classSelect" aria-label="Class and section"></select><svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></label>
+            </div>
+          </div>
+          <div class="schedule-toolbar">
+            <div class="week-nav"><button id="previousWeek" type="button" aria-label="Previous week">‹</button><button class="today-button" id="todayButton" type="button">Today</button><button id="nextWeek" type="button" aria-label="Next week">›</button><strong id="weekLabel"></strong></div>
+            <div class="view-tools"><input class="timetable-search" id="timetableSearch" type="search" placeholder="Search subject or teacher" aria-label="Search timetable"><label class="day-select">View <select id="daySelect" aria-label="Day view"><option value="all">Full week</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option></select><svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></label><button class="print-button" id="printButton" type="button" aria-label="Print timetable"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4m-10 9H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7zm10-5h.01"/></svg></button></div>
+          </div>
+          <div class="grid-scroll"><div class="timetable-grid" id="timetableGrid" role="table" aria-label="Weekly class timetable"></div></div>
+          <div class="panel-footer"><span><i class="legend lecture"></i> Theory <i class="legend lab"></i> Laboratory <i class="legend project"></i> Project <i class="legend special"></i> Placement <i class="legend break"></i> Recess</span><button id="exportButton" type="button">↧ &nbsp; Export timetable</button></div>
+        </section>
+
+        <section class="management-grid" aria-label="Department subject and teacher information">
+          <article class="management-panel" id="subjects"><div class="panel-heading compact-heading"><div><div class="panel-kicker" id="departmentKicker">CST · 3RD YEAR</div><h2>Subjects &amp; teacher allocation</h2></div></div><div class="card-grid" id="subjectCards"></div></article>
+          <article class="management-panel"><div class="panel-heading compact-heading"><div><div class="panel-kicker">FACULTY DIRECTORY</div><h2 id="teacherDirectoryTitle">CST teachers</h2></div></div><div class="card-grid" id="teacherCards"></div></article>
+        </section>
+
+        <section class="management-grid session-dashboard" id="sessionDashboard" aria-label="Laboratory, projects, and special classes">
+          <article class="management-panel"><div class="panel-heading compact-heading"><div><div class="panel-kicker">PRACTICAL SESSIONS</div><h2>Laboratory schedule</h2></div></div><div class="card-grid" id="labCards"></div></article>
+          <article class="management-panel"><div class="panel-heading compact-heading"><div><div class="panel-kicker">PROJECT DASHBOARD</div><h2>Major Project groups</h2></div></div><div class="card-grid" id="projectCards"></div></article>
+          <article class="management-panel"><div class="panel-heading compact-heading"><div><div class="panel-kicker">CAREER DEVELOPMENT</div><h2>Special classes</h2></div></div><div class="card-grid" id="specialClassCards"></div></article>
+        </section>
+
+        <section class="management-panel directory-panel" id="allTeachers">
+          <div class="panel-heading"><div><div class="panel-kicker">FACULTY DIRECTORY</div><h2>All teachers</h2><p>Search and filter the CST and Mechanical faculty records.</p></div><button class="button button-outline" id="exportTeachersButton" type="button">Export teacher CSV</button></div>
+          <div class="teacher-filters">
+            <label class="field"><span>Search name or code</span><input id="teacherSearch" type="search" placeholder="e.g. Ankita Roy or AR"></label>
+            <label class="field"><span>Department</span><select id="teacherDepartmentFilter"><option value="">All departments</option></select></label>
+            <label class="field"><span>Designation</span><select id="teacherDesignationFilter"><option value="">All designations</option></select></label>
+            <label class="field"><span>Subject</span><select id="teacherSubjectFilter"><option value="">All subjects</option></select></label>
+          </div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Code</th><th>Teacher</th><th>Designation</th><th>Department</th><th>Assigned subjects</th><th>Actions</th></tr></thead><tbody id="teacherDirectoryRows"></tbody></table></div>
+          <p class="directory-count" id="teacherDirectoryCount" aria-live="polite"></p>
+        </section>
+
+        <section class="management-panel teacher-timetable-panel" id="teacherTimetable">
+          <div class="panel-heading"><div><div class="panel-kicker">FACULTY SCHEDULE</div><h2>Teacher timetable</h2><p>View all class sessions assigned to a teacher.</p></div><label class="filter-select"><span class="sr-only">Select teacher</span><select id="teacherScheduleSelect" aria-label="Select teacher"></select></label></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Day</th><th>Time</th><th>Class / department</th><th>Subject</th><th>Session</th></tr></thead><tbody id="teacherScheduleRows"></tbody></table></div>
+          <p class="directory-count" id="teacherScheduleSummary"></p>
+        </section>
+
+        <section class="management-panel reports-panel" id="reports">
+          <div class="panel-heading"><div><div class="panel-kicker">REPORTS</div><h2>Department reports</h2><p>Export current teacher and timetable data.</p></div></div>
+          <div class="report-actions"><button class="button button-outline" id="reportTeachersButton" type="button">Export all teacher records</button><button class="button button-outline" id="reportTimetableButton" type="button">Export current timetable</button></div>
+          <div id="reportSummary" class="report-summary"></div>
+        </section>
+
+        <section class="assistant-panel" id="collegeAssistant">
+          <div class="assistant-heading"><div><div class="panel-kicker">AI COLLEGE ASSISTANT</div><h2>Ask about your department</h2></div><span>Live timetable data</span></div>
+          <div class="assistant-chat" id="assistantChat" aria-live="polite"><div class="assistant-message"><strong>NHIT Assistant</strong><p>Ask about CST teachers, subjects, project groups, labs, or the timetable.</p></div></div>
+          <form class="assistant-form" id="assistantForm"><input id="assistantInput" type="text" maxlength="160" placeholder="Example: Who teaches Computer Graphics?" required><button class="button button-primary" type="submit">Ask</button></form>
+        </section>
+        <footer class="page-footer"><span>© <span id="footerYear"></span> <span id="footerCollege">The New Horizons Institute of Technology</span></span><span>Thoughtful schedules. Brighter futures. <b>✳</b></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-layer" id="teacherProfileModal" aria-hidden="true"><section class="dialog profile-dialog" role="dialog" aria-modal="true" aria-labelledby="teacherProfileTitle"><div class="dialog-heading"><div><span class="dialog-kicker">TEACHER PROFILE</span><h2 id="teacherProfileTitle">Teacher details</h2><p id="teacherProfileSubtitle"></p></div><button class="close-button" data-close="teacherProfileModal" type="button" aria-label="Close dialog">×</button></div><div id="teacherProfileContent" class="teacher-profile-content"></div></section></div>
+
+  <div class="modal-layer" id="helpModal" aria-hidden="true">
+    <section class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+      <div class="dialog-heading">
+        <div><span class="dialog-kicker">ADMISSIONS &amp; SUPPORT</span><h2 id="helpModalTitle">How can we help?</h2><p>Contact NHIT Durgapur directly or find our campus.</p></div>
+        <button class="close-button" data-close="helpModal" type="button" aria-label="Close help and support">×</button>
+      </div>
+      <div class="help-grid">
+        <article class="help-card">
+          <div class="help-card-icon">☎</div>
+          <span class="help-kicker">// ADMISSIONS DESK</span>
+          <h3>Direct Helplines</h3>
+          <a href="tel:+919800571423"><strong>+91 98005 71423</strong><small>Primary admission mobile</small></a>
+          <a href="tel:+917407294943"><strong>+91 74072 94943</strong><small>Counseling &amp; WhatsApp line</small></a>
+          <p>Main: (0343) 2542103 / 06 / 08</p>
+          <p>Landlines: (0343) 2542102 / 03 / 06 / 08</p>
+          <p>Fax: (0343) 2542106</p>
+          <a class="help-action help-action-teal" href="https://wa.me/919800571423" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span>→</span></a>
+        </article>
+        <article class="help-card">
+          <div class="help-card-icon">⌖</div>
+          <span class="help-kicker">// CAMPUS ADDRESS</span>
+          <h3>Durgapur Campus</h3>
+          <strong>The New Horizons Institute of Technology</strong>
+          <p>Phase-II, City Center, South G.T. Road,<br>Near Gandhi More, Durgapur – 713208,<br>Paschim Bardhaman, West Bengal, India</p>
+          <ul class="campus-distances">
+            <li>5 mins from City Centre Bus Terminus</li>
+            <li>4.5 km from Durgapur Railway Station (DGR)</li>
+            <li>18 km from Kazi Nazrul Islam Airport (RKN)</li>
+          </ul>
+          <a class="help-action help-action-navy" href="https://www.mappls.com/3ku85q" target="_blank" rel="noopener noreferrer">Get Driving Directions <span>→</span></a>
+        </article>
+        <article class="help-card">
+          <div class="help-card-icon">✉</div>
+          <span class="help-kicker">// DIGITAL CHANNELS</span>
+          <h3>Official Channels</h3>
+          <div class="help-email-list">
+            <div><small>GENERAL INQUIRIES</small><a href="mailto:info@nhit.in">info@nhit.in</a></div>
+            <div><small>PRINCIPAL'S DESK</small><a href="mailto:principal@nhit.in">principal@nhit.in</a></div>
+          </div>
+          <div class="social-links"><a href="https://www.facebook.com/nhitdurgapur/" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.linkedin.com/school/nhitdurgapur/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.youtube.com/@nhitdurgapur" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+          <a class="help-action help-action-green" href="https://wa.me/917407294943" target="_blank" rel="noopener noreferrer">WhatsApp Counselor <span>→</span></a>
+          <a class="help-action help-action-red" href="https://nhit.in/" target="_blank" rel="noopener noreferrer">Visit NHIT Website <span>→</span></a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="lessonModal" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle"><div class="dialog-heading"><div><span class="dialog-kicker">CLASS PLANNER</span><h2 id="lessonModalTitle">Add a class</h2><p>Add a class session to the weekly timetable.</p></div><button class="close-button" data-close="lessonModal" type="button" aria-label="Close dialog">×</button></div>
+    <form id="lessonForm"><div class="form-grid"><label class="field full"><span>Subject / session name <b>*</b></span><input name="subject" list="lessonSubjectOptions" required placeholder="e.g. Computer Graphics"><datalist id="lessonSubjectOptions"></datalist></label><label class="field"><span>Subject code</span><input name="code" placeholder="Optional"></label><label class="field"><span>Teacher code(s)</span><input name="teacherCodes" placeholder="e.g. AR/CG"></label><label class="field full"><span>Project group / category</span><input name="groupName" placeholder="e.g. Major Project Group 1 or Placement and Career Development"></label><label class="field"><span>Day <b>*</b></span><select name="day" required><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option></select></label><label class="field"><span>Time slot <b>*</b></span><select name="slot" required></select></label><label class="field"><span>Room / lab</span><input name="room" placeholder="Room or lab"></label><label class="field"><span>Start time</span><input name="startTime" type="time"></label><label class="field"><span>End time</span><input name="endTime" type="time"></label><label class="field"><span>Session type</span><select name="type"><option value="lecture">Theory</option><option value="lab">Laboratory</option><option value="tutorial">Tutorial / seminar</option><option value="project">Major Project</option><option value="special">Special / Placement class</option><option value="break">Recess</option><option value="free">Free</option></select></label></div><div class="dialog-actions"><button class="button remove-button" id="deleteLessonButton" type="button" hidden>Remove class</button><button class="button button-outline" data-close="lessonModal" type="button">Cancel</button><button class="button button-primary" type="submit"><b>+</b> Save class</button></div></form>
+  </section></div>
+
+  <div class="modal-layer" id="settingsModal" aria-hidden="true"><section class="dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="dialog-heading"><div><span class="dialog-kicker">MAKE IT YOURS</span><h2 id="settingsTitle">Customize your college</h2><p>Manage your institution name, departments, classes, and teachers.</p></div><button class="close-button" data-close="settingsModal" type="button" aria-label="Close dialog">×</button></div>
+    <form id="settingsForm">
+      <label class="field"><span>College / institute name <b>*</b></span><input name="institution" required maxlength="90"></label>
+      <div class="subject-form-grid"><label class="field"><span>Department profile</span><select name="profileDepartment" id="profileDepartment"></select></label><label class="field"><span>Academic year</span><input name="academicYear" id="settingsAcademicYear" maxlength="30"></label><label class="field"><span>Semester</span><input name="semester" id="settingsSemester" maxlength="30"></label><label class="field"><span>Routine / session</span><input name="routine" id="settingsRoutine" maxlength="40"></label></div>
+      <div class="list-heading"><div><strong>Departments</strong><small>Add a department to your college.</small></div><span id="settingsDepartmentCount"></span></div><div class="list-scroll compact-list" id="departmentList"></div>
+      <div class="add-row"><label class="field"><span>New department name</span><input name="newDepartment" maxlength="70" placeholder="e.g. Mining Engineering"></label><label class="field"><span>Department short code</span><input name="newDepartmentShort" maxlength="12" pattern="[A-Za-z0-9-]+" placeholder="e.g. MIN" required></label><button class="button button-outline" id="addDepartmentButton" type="button">+ Add department</button></div>
+      <div class="list-heading"><div><strong>Classes &amp; sections</strong><small>Choose the sections available in your timetable.</small></div><span id="settingsClassCount"></span></div><div class="list-scroll" id="classList"></div>
+      <div class="add-row"><label class="field"><span>Department</span><select name="classDepartment" id="classDepartment"></select></label><label class="field"><span>Class / section</span><input name="newClass" maxlength="60" placeholder="e.g. Diploma Mechanical · Section A1"></label><button class="button button-outline" id="addClassButton" type="button">+ Add class</button></div>
+      <div class="list-heading"><div><strong>Faculty &amp; teachers</strong><small>Maintain the teacher codes shown in the timetable.</small></div><span id="settingsTeacherCount"></span></div><div class="list-scroll teacher-list" id="teacherList"></div>
+      <div class="teacher-form-grid"><label class="field"><span>Department</span><select name="teacherDepartment" id="teacherDepartment"></select></label><label class="field"><span>Teacher name</span><input name="newTeacher" maxlength="70" placeholder="Enter teacher name"></label><label class="field"><span>Teacher code</span><input name="teacherShortName" maxlength="12" placeholder="e.g. AC"></label><label class="field"><span>Designation</span><input name="teacherDesignation" maxlength="50" placeholder="Designation"></label><button class="button button-outline" id="addTeacherButton" type="button">+ Add teacher</button></div>
+      <div class="list-heading"><div><strong id="subjectSettingsTitle">CST subjects</strong><small>Manage subject labels, optional codes, and teacher assignments.</small></div><span id="settingsSubjectCount"></span></div><div class="list-scroll compact-list" id="subjectList"></div>
+      <div class="subject-form-grid"><label class="field"><span>Subject name / timetable label</span><input name="newSubject" maxlength="100" placeholder="e.g. Computer Graphics"></label><label class="field"><span>Subject code (optional)</span><input name="subjectCode" maxlength="30" placeholder="Leave blank if unverified"></label><label class="field"><span>Verified full name</span><input name="subjectFullName" maxlength="100" placeholder="Do not expand unverified codes"></label><label class="field"><span>Assigned teacher codes</span><input name="subjectTeachers" maxlength="60" placeholder="e.g. AR/CG"></label><button class="button button-outline" id="addSubjectButton" type="button">+ Add / update subject</button></div>
+      <div class="dialog-actions"><button class="button button-outline" data-close="settingsModal" type="button">Cancel</button><button class="button button-primary" type="submit">Save changes</button></div>
+    </form>
+  </section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><strong id="toastMessage"></strong></div>
+</body>
+</html>
